@@ -20,6 +20,9 @@ button.go{background:#fff;color:var(--bg)}button.bare{background:none;color:var(
 input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#0f1f54;padding:8px 12px}input[type=checkbox]{width:28px;min-height:28px;accent-color:var(--blue)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mut{color:var(--mut);font-size:15px}.row{display:flex;gap:10px;align-items:center}.row>.grow{flex:1}.wide{width:100%}[hidden]{display:none!important}
+body.sc:not(.full)::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:var(--bg);z-index:2}
+/* iOS home-screen apps end the screen early, by the status bar's height, on pages too short to scroll. That lifts the bottom menu, so every page is kept taller than the screen. */
+body{min-height:calc(100vh + var(--st) + 1px)}body:has(.sum){background:#1746c7}
 main{max-width:720px;margin:auto;padding-bottom:calc(150px + var(--sb))}main.in{animation:in .28s ease-out}@keyframes in{from{opacity:0;transform:translateY(14px)}}
 .pad{padding:calc(20px + var(--st)) 16px 20px;display:grid;gap:12px}.hero+.pad,.top+.pad{padding-top:20px}
 .hero{background:linear-gradient(#1746c7,#1b50dc);padding:calc(24px + var(--st)) 16px 22px;margin-inline:calc(50% - 50vw);overflow:hidden;border-radius:0 0 28px 28px}
@@ -373,6 +376,7 @@ function tick(){
  if(on){const t=clock(Math.ceil(left));$('restT').textContent='Rest '+t;$('rfT').textContent=t;$('rfF').style.transform=`scaleY(${Math.min(1,left/Math.max(1,c.rt||90))})`;if(full){const p=pos(c),v=p.e&&shown(c,p.e,p.s);$('rfN').textContent=p.e?`Next: ${p.e.n}, set ${p.s+1}${num(v.b)?', '+fmtSet(v,p.e.k,U())+(p.e.k==='w'?' '+U():''):''}`:''}}}
 setInterval(tick,500);
 // Swipe left or right between exercises
+addEventListener('scroll',()=>document.body.classList.toggle('sc',scrollY>20),{passive:true});
 let sw=null;document.addEventListener('touchstart',e=>{sw=$('fo')?.contains(e.target)&&!e.target.closest('.chips,input')&&e.touches.length===1&&e.touches[0].clientX>24?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
 document.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw[0],dy=t.clientY-sw[1];sw=null;if(Math.abs(dx)>70&&Math.abs(dy)<50)A.go({v:dx<0?1:-1})});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S.draft)keep()}else{tick();awake()}});
